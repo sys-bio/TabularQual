@@ -19,6 +19,11 @@ from tabularqual.convert_sbml_to_spreadsheet import convert_sbml_to_spreadsheet,
 from tabularqual import spec
 import zipfile
 
+VALIDATION_HELP = (
+    "Check annotation identifier formats against collection patterns. "
+    "This does not verify that database entries exist."
+)
+
 # Suppress openpyxl warnings
 warnings.filterwarnings('ignore', category=UserWarning, module='openpyxl')
 
@@ -203,7 +208,7 @@ with tab1:
             "Validate Annotations",
             value=True,
             key="validate_anno_tab1",
-            help="Check that annotation identifiers (e.g. uniprot:P19838) resolve to real database entries. Requires sbmlutils. Adds a few seconds."
+            help=VALIDATION_HELP,
         )
         use_name = st.checkbox(
             "Rules use species Names",
@@ -474,7 +479,7 @@ with tab2:
             "Validate Annotations",
             value=True,
             key="validate_anno_tab2",
-            help="Check that annotation identifiers resolve to real database entries. Requires sbmlutils. Adds a few seconds."
+            help=VALIDATION_HELP,
         )
         use_name_tab2 = st.checkbox(
             "Write species Names in rules",

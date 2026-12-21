@@ -7,16 +7,16 @@ name = "tabularqual"
 dynamic = ["version"]
 description = "Converter for logical models: spreadsheets (XLSX, CSV) <--> SBML-qual."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE"]
 keywords = ["SBML", "SBML-qual", "logical models", "systems biology", "spreadsheet"]
 dependencies = [
-    "python-libsbml>=5.21.1",
+    "python-libsbml>=5.22.0",
     "openpyxl>=3.1.5",
     "click>=8.1.8",
     "python-dateutil>=2.9.0",
-    "sbmlutils>=0.10.2",
+    "sbmlutils[tables]>=0.31.0",
 ]
 authors = [
     {name = "Luna Li", email = "lixy@uw.edu"},
@@ -27,17 +27,17 @@ classifiers = [
     "Intended Audience :: Science/Research",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Scientific/Engineering :: Bio-Informatics",
 ]
 
 [project.optional-dependencies]
 app = [
     "streamlit>=1.28.0",
-    "pandas>=2.2.0",
+    "pandas>=3.1.2",
 ]
 api = [
     "fastapi>=0.115.0",
@@ -69,7 +69,7 @@ namespaces = false
 tabularqual = ["data/*.xlsx"]
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.12"
 files = ["tabularqual"]
 ignore_missing_imports = true
 check_untyped_defs = true

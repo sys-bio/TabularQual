@@ -19,14 +19,14 @@ Or install from source:
 ```bash
 git clone https://github.com/sys-bio/TabularQual.git
 cd TabularQual
-python3.11 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e .
 ```
 
-Python 3.11 or newer is required. The core package (CLI and Python API) has no
-Streamlit dependency. Optional extras:
+TabularQual supports Python 3.12 through 3.15. The CLI and Python API work
+without Streamlit. Choose the extras you need.
 
 | Extra | Installs | Needed for |
 |-------|----------|------------|
@@ -245,15 +245,17 @@ All values are accepted case-insensitively and normalised to their canonical for
 
 #### Annotation identifiers
 
-Compact identifiers (`prefix:accession`, e.g. `uniprot:P19838`) are resolved to `https://identifiers.org/` URLs in SBML. Optionally validate that identifiers actually exist through `sbmlutils`:
+TabularQual converts compact identifiers such as `uniprot:P19838` to
+`https://identifiers.org/` URLs in SBML. By default, `sbmlutils` checks identifier
+formats against collection patterns. It does not check whether database entries
+exist. Use `--no-validate` to skip this check.
 
 Common ChEBI variants such as `chebi:35305` are normalized to the canonical
 `CHEBI:35305` form before validation.
 
-```bash
-pip install sbmlutils>=0.10.2
-# then run without --no-validate (the default)
-```
+TabularQual installs only the `tables` extra of `sbmlutils` for annotation reports.
+The shared Rust reader extracts annotation resources, including those on SBML-qual
+elements. TabularQual uses libSBML directly to read and write SBML-qual models.
 
 ---
 
