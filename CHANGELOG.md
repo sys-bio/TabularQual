@@ -2,6 +2,16 @@
 
 All notable changes to TabularQual are documented here.
 
+## Unreleased
+
+### Fixed
+
+- Keep an equality against a level of 1 or more in `--colon-format`. `A:N` is
+  read back as `A >= N`, so writing `A = N` as `A:N` (and `A = 1` as `A`) also
+  let the rule hold for a higher level of `A`. A condition such as `CI = 1` on
+  a species whose maximum level is 2 changed meaning on the round trip; the
+  equality now keeps its operator, which the rule parser reads.
+
 ## 0.1.7 - 2026-11-12
 
 ### Fixed
