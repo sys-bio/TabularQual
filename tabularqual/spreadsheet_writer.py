@@ -680,13 +680,20 @@ def _person_to_string(person: Person) -> str:
 
 def _convert_rule_to_colon(rule: str) -> str:
     """Convert rule from operator format to colon format
-    
+
+    The colon notation states a lower bound: `A:N` is read back as `A >= N`
+    (`expr_parser.parse`). An equality against a level of 1 or more therefore
+    has no colon form, and is left as it stands so that it keeps its meaning;
+    the parser reads an explicit `=` or `==` in a colon rule. Only `A = 0`,
+    which is exactly `!A`, is converted.
+
     Examples:
         A >= 2 -> A:2
         B < 2 -> !B:2
         C = 0 -> !C
-        D = 1 -> D
+        D = 1 -> D = 1
         E >= 1 -> E
+        F == 2 -> F == 2
     """
     import re
     
@@ -712,30 +719,18 @@ def _convert_rule_to_colon(rule: str) -> str:
     
     rule = re.sub(r'(\w+)\s*<\s*(\d+)', replace_lt, rule)
     
-    # Handle = operator
-    # A = 0 becomes !A, A = 1 becomes A, A = N becomes A:N
+    # Handle = and == operators
+    # A = 0 becomes !A; an equality against 1 or more is kept as it stands,
+    # since A:N means A >= N and would also hold for a higher level of A
     def replace_eq(match):
         var = match.group(1)
         threshold = match.group(2)
         if threshold == '0':
             return f"!{var}"
-        elif threshold == '1':
-            return var
-        return f"{var}:{threshold}"
-    
+        return match.group(0)
+
     rule = re.sub(r'(\w+)\s*=\s*(\d+)', replace_eq, rule)
-    
-    # Handle == operator (same as =)
-    def replace_eqeq(match):
-        var = match.group(1)
-        threshold = match.group(2)
-        if threshold == '0':
-            return f"!{var}"
-        elif threshold == '1':
-            return var
-        return f"{var}:{threshold}"
-    
-    rule = re.sub(r'(\w+)\s*==\s*(\d+)', replace_eqeq, rule)
+    rule = re.sub(r'(\w+)\s*==\s*(\d+)', replace_eq, rule)
     
     return rule
 
