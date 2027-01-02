@@ -124,6 +124,22 @@ def _resolve_rule_names_to_ids(rule: str, species: Dict[str, SpeciesT]) -> str:
     return result
 
 
+def _transition_id_for_target(target_transitions: List[TransitionT]) -> str:
+    """Return the SBML transition ID for the spreadsheet rows of one target.
+
+    A target with several levels has one row per level, with the level appended
+    to the transition ID (tr_Cro_2 and tr_Cro_3 for tr_Cro), so it is removed
+    again. Any other number at the end is part of the ID: removing it would
+    give tr_S_1 and tr_S_2, which have different targets, the same ID.
+    """
+    first = target_transitions[0]
+    first_id = first.transition_id or ""
+    level = int(first.level) if first.level is not None else 1
+    if len(target_transitions) > 1 and first_id.endswith(f"_{level}"):
+        return first_id.removesuffix(f"_{level}")
+    return first_id
+
+
 def write_sbml(model: QualModel, *, interactions_anno: bool = True, transitions_anno: bool = True, use_name: bool = False, print_messages: bool = True) -> Tuple[str, List[str]]:
     """
     Write a QualModel to SBML-qual format.
@@ -241,16 +257,9 @@ def write_sbml(model: QualModel, *, interactions_anno: bool = True, transitions_
         target_id = _resolve_name_to_id(target, model.species) if use_name else target
         
         # Use the first transition's ID or generate one
-        # Strip level suffix from transition ID (e.g., tr_Cro_2 -> tr_Cro)
         first_transition = target_transitions[0]
         if first_transition.transition_id:
-            # Remove level suffix if present (e.g., _2, _3)
-            base_id = first_transition.transition_id
-            # Match pattern like tr_Cro_2 and extract tr_Cro
-            match = re.match(r'^(.+)_(\d+)$', base_id)
-            if match:
-                base_id = match.group(1)
-            qt.setId(base_id)
+            qt.setId(_transition_id_for_target(target_transitions))
         else:
             qt.setId(f"tr_{target_id}")
             

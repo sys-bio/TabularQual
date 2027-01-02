@@ -2,6 +2,14 @@
 
 All notable changes to TabularQual are documented here.
 
+## Unreleased
+
+### Fixed
+
+- Keep numbers at the end of transition IDs. IDs such as `tr_S_1` and `tr_S_2`
+  were both written to SBML as `tr_S`, which gave duplicate IDs and invalid SBML.
+  Only the level that is added for targets with several levels is removed.
+
 ## 0.1.7 - 2026-11-12
 
 ### Fixed
